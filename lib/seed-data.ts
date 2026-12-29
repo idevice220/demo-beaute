@@ -4,7 +4,7 @@
 import type { HoursConfigRow } from './hours'
 
 /** À incrémenter quand les données ci-dessous changent : la version d'origine est alors recréée au déploiement. */
-export const SEED_VERSION = '2026-09-06.1'
+export const SEED_VERSION = '2026-12-29.2'
 
 export const DEFAULT_HOURS: HoursConfigRow[] = [
   { day: 1, closed: true, open: '09:30', close: '19:00' },
@@ -26,33 +26,27 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   maps: 'https://www.google.com/maps/search/?api=1&query=12+rue+Oberkampf+75011+Paris',
   instagram: '#',
   instagram_handle: '@lecrin.paris',
-  rating: '4.9',
-  reviews_count: '212',
   since: '2015',
-  hero_title: 'Prenez soin de vous,',
-  hero_accent: 'vraiment.',
-  hero_text: 'Un cocon au cœur de Paris. Soins visage, massages, épilation, mains et regard, réalisés par trois praticiennes qui prennent le temps.',
-  hero_image: '/images/hero.jpg',
-  hero_card_title: 'Cabine duo',
-  hero_card_text: 'et tisanerie pour prolonger',
-  hero_badge: 'RÉSERVATION EN LIGNE · CARTES CADEAUX · ',
-  marquee: 'Soins visage\nMassages\nÉpilation\nManucure\nRegard\nRituels signature\nCabine duo\nCartes cadeaux',
+  hero_title: 'Repartez en',
+  hero_accent: '{teinte}.',
+  hero_text: 'Choisissez un vernis, la main le porte tout de suite. Réservez : la teinte vous attend en cabine.',
+  teintes: 'Grenadine | #D7263D\nToits de Paris | #5E7C92\nMimosa | #E9B824\nCanal Saint-Martin | #2F6B5E\nRose Popincourt | #E86A92\nDernier métro | #1F2A5A\nAbricot du marché | #F08A4B\nVelours de strapontin | #7A1F3D\nVerveine | #A9BF5A\nNude du matin | #DDAE98\nBrique du Cirque d’Hiver | #B4472E\nCassis | #4B2142\nZinc de comptoir | #8C9499\nCafé crème | #C09A78\nNuit blanche | #17151A\nPerle | #EFE6DE',
   offer_on: 'true',
-  offer_text: 'Offre du moment · −20 % sur les rituels',
+  offer_text: 'Jusqu’à 20 % de moins que les soins pris un par un',
   gift_amounts: '50,80,120,150',
   fidelity_on: 'true',
-  fidelity_title: 'Le 10e soin est offert.',
-  fidelity_text: 'Votre carte se remplit toute seule à chaque rendez-vous, sans rien à présenter. Et quand vous parrainez une amie, vous recevez chacune 15 € sur le prochain soin.',
+  fidelity_title: 'Dix ongles, dix visites.',
+  fidelity_text: 'À chaque rendez-vous, on peint un ongle de votre carte. Au dixième, le soin est pour nous.',
   access_train: 'Métro Oberkampf (lignes 5 et 9), 3 min à pied',
   access_parking: 'Parking Saint-Sébastien à 5 min, Vélib’ devant l’institut',
-  footer_text: 'Soins visage, corps, épilation, mains et regard. Réservation en ligne 24h/24, cartes cadeaux, cabine duo.',
-  newsletter_title: 'Une fois par mois, nos conseils beauté et nos offres en avant-première.',
+  footer_text: 'Visage, corps, épilation, mains et regard, au 12 rue Oberkampf.',
+  newsletter_title: 'La nouvelle teinte du mois, par e-mail.',
   hours: JSON.stringify(DEFAULT_HOURS),
 }
 
 export const CATEGORIES = [
   { name: 'Visage', image: '/images/visage.jpg', blurb: 'Des protocoles sur-mesure, des textures sensorielles.', soins: [
-    { name: 'Soin éclat coup d’éclat', desc: 'Nettoyage, gommage enzymatique, masque illuminateur.', min: 45, price: 55 },
+    { name: 'Soin coup d’éclat', desc: 'Nettoyage, gommage enzymatique, masque illuminateur.', min: 45, price: 55 },
     { name: 'Rituel hydratation profonde', desc: 'Acide hyaluronique, modelage drainant, masque hydrogel.', min: 60, price: 79, signature: true },
     { name: 'Soin lift & fermeté', desc: 'Massage kobido, sérum peptides, masque tenseur.', min: 75, price: 95 },
     { name: 'Soin pureté peaux mixtes', desc: 'Extraction douce, argile, LED apaisante.', min: 60, price: 69, isNew: true },
@@ -82,26 +76,26 @@ export const CATEGORIES = [
 ]
 
 export const RITUELS = [
-  { name: 'Rituel Écrin', sub: 'Notre signature', min: 105, price: 139, was: 174, items: ['Rituel hydratation profonde', 'Massage dos & nuque', 'Tisane maison'], image: '/images/gal-1.jpg' },
-  { name: 'Moment à deux', sub: 'Cabine duo', min: 75, price: 169, was: 190, items: ['Massage relaxant en duo', 'Gommage corps', 'Coupe de bulles'], image: '/images/gal-2.jpg' },
+  { name: 'Rituel Écrin', sub: 'Notre signature', min: 105, price: 139, was: 174, items: ['Rituel hydratation profonde', 'Massage dos & nuque', 'Tisane maison'], image: '/images/soin-visage.jpg' },
+  { name: 'Moment à deux', sub: 'Cabine duo', min: 75, price: 169, was: 190, items: ['Massage relaxant en duo', 'Gommage corps', 'Coupe de bulles'], image: '/images/massage.jpg' },
   { name: 'Éclat de mariée', sub: 'Programme 3 séances', min: 60, price: 219, was: 259, items: ['3 soins visage', 'Brow lift', 'Manucure J-1'], image: '/images/gal-3.jpg' },
 ]
 
 export const TEAM = [
-  { name: 'Camille', role: 'Fondatrice · esthéticienne', spec: 'Soins visage, kobido', image: '/images/team-1.jpg', years: 14 },
+  { name: 'Camille', role: 'Fondatrice et esthéticienne', spec: 'Soins visage, kobido', image: '/images/team-1.jpg', years: 14 },
   { name: 'Inès', role: 'Esthéticienne', spec: 'Regard, épilation au fil', image: '/images/team-2.jpg', years: 6 },
   { name: 'Léa', role: 'Praticienne bien-être', spec: 'Massages, pierres chaudes', image: '/images/team-3.jpg', years: 8 },
 ]
 
 export const GALLERY = [
-  { src: '/images/gal-1.jpg', alt: 'Bougies et serviettes en cabine', tall: true },
-  { src: '/images/gal-2.jpg', alt: 'Produits de soin', tall: false },
-  { src: '/images/gal-3.jpg', alt: 'Détail de la cabine', tall: false },
-  { src: '/images/gal-4.jpg', alt: 'Nuancier de vernis', tall: true },
-  { src: '/images/gal-5.jpg', alt: 'Pierres chaudes', tall: false },
-  { src: '/images/gal-6.jpg', alt: 'Fleurs à l’accueil', tall: false },
-  { src: '/images/gal-7.jpg', alt: 'Masque visage', tall: false },
-  { src: '/images/gal-8.jpg', alt: 'Instant de détente', tall: true },
+  { src: '/images/salon.jpg', alt: 'La cabine du fond', tall: false },
+  { src: '/images/gal-1.jpg', alt: 'Lavande et serviettes chaudes', tall: true },
+  { src: '/images/gal-4.jpg', alt: 'Les vernis du jour', tall: false },
+  { src: '/images/gal-2.jpg', alt: 'Miel, bougie, serviettes', tall: true },
+  { src: '/images/gal-6.jpg', alt: 'L’infusion d’après soin', tall: false },
+  { src: '/images/gal-7.jpg', alt: 'Masque à l’argile', tall: true },
+  { src: '/images/gal-8.jpg', alt: 'Le bain de fleurs', tall: false },
+  { src: '/images/manucure.jpg', alt: 'Pose semi-permanent', tall: false },
 ]
 
 export const REVIEWS = [
@@ -113,10 +107,10 @@ export const REVIEWS = [
 ]
 
 export const FAQ = [
-  { q: 'Comment réserver ?', a: 'En ligne, 24h/24, depuis cette page : vous choisissez le soin, la praticienne, le créneau, et vous recevez une confirmation immédiate. Par téléphone aussi, aux heures d’ouverture.' },
-  { q: 'Puis-je annuler ou déplacer ?', a: 'Oui, gratuitement jusqu’à 24 h avant, depuis le lien de votre confirmation. Passé ce délai, le soin est dû à 50 %.' },
+  { q: 'Comment réserver ?', a: 'Depuis cette page, à toute heure : le soin, la praticienne, le créneau, et votre rendez-vous est noté dans notre agenda. Ou par téléphone, aux heures d’ouverture.' },
+  { q: 'Puis-je annuler ou déplacer ?', a: 'Oui, sans frais jusqu’à 24 h avant : un appel suffit. Passé ce délai, la moitié du soin est due.' },
   { q: 'Que dois-je prévoir avant un soin visage ?', a: 'Rien de particulier. Venez sans maquillage si possible, et 5 minutes en avance pour profiter d’une tisane.' },
-  { q: 'Les cartes cadeaux ont-elles une date limite ?', a: 'Elles sont valables 12 mois, sur tous les soins et produits. Elles sont envoyées par e-mail immédiatement ou dans un joli écrin à retirer à l’institut.' },
+  { q: 'Les cartes cadeaux ont-elles une date limite ?', a: 'Elles sont valables 12 mois, sur tous les soins. On vous les envoie par e-mail, ou on les glisse dans un écrin à retirer à l’institut.' },
   { q: 'Acceptez-vous les hommes ?', a: 'Bien sûr : massages, soins visage et épilation. Un tiers de nos clients sont des hommes.' },
   { q: 'Y a-t-il un parking ?', a: 'Le parking Saint-Sébastien-Froissart est à 5 minutes à pied, et une station Vélib’ se trouve juste devant l’institut.' },
 ]
@@ -134,12 +128,12 @@ const ago = (h: number) => new Date(Date.now() - h * 3_600_000)
 /** Rendez-vous déjà pris, pour que l'agenda de la démo soit vivant. */
 export const BOOKINGS = [
   { item: 'Rituel hydratation profonde', staff: 'Camille', date: dayPlus(0), time: '10:00', duration: 60, price: 79, name: 'Élodie Rousseau', email: 'elodie.r@exemple.fr', phone: '06 39 98 78 90', note: null, status: 'confirmed', createdAt: ago(30) },
-  { item: 'Pose semi-permanent', staff: 'Inès', date: dayPlus(0), time: '11:30', duration: 45, price: 42, name: 'Nadia Khelifi', email: 'nadia.k@exemple.fr', phone: '06 39 98 54 32', note: 'Teinte nude si possible', status: 'confirmed', createdAt: ago(52) },
+  { item: 'Pose semi-permanent', staff: 'Inès', date: dayPlus(0), time: '11:30', duration: 45, price: 42, name: 'Nadia Khelifi', email: 'nadia.k@exemple.fr', phone: '06 39 98 54 32', note: 'Teinte : Nude du matin', status: 'confirmed', createdAt: ago(52) },
   { item: 'Rituel pierres chaudes', staff: 'Léa', date: dayPlus(0), time: '15:00', duration: 75, price: 95, name: 'Claire Morel', email: 'claire.m@exemple.fr', phone: '06 39 98 10 98', note: null, status: 'confirmed', createdAt: ago(6) },
   { item: 'Rehaussement de cils', staff: 'Inès', date: dayPlus(1), time: '10:30', duration: 60, price: 65, name: 'Sarah Benali', email: 'sarah.b@exemple.fr', phone: '06 39 98 33 44', note: null, status: 'confirmed', createdAt: ago(20) },
   { item: 'Moment à deux', staff: 'Sans préférence', date: dayPlus(1), time: '17:00', duration: 75, price: 169, name: 'Julie & Marc Petit', email: 'julie.p@exemple.fr', phone: '06 39 98 99 00', note: 'Cadeau d’anniversaire, merci de ne rien dire !', status: 'confirmed', createdAt: ago(1) },
   { item: 'Massage relaxant', staff: 'Léa', date: dayPlus(2), time: '14:00', duration: 60, price: 75, name: 'Thomas Girard', email: 'thomas.g@exemple.fr', phone: '06 39 98 33 22', note: null, status: 'confirmed', createdAt: ago(3) },
-  { item: 'Soin éclat coup d’éclat', staff: 'Camille', date: dayPlus(3), time: '16:30', duration: 45, price: 55, name: 'Manon Lefèvre', email: 'manon.l@exemple.fr', phone: '06 39 98 30 40', note: null, status: 'confirmed', createdAt: ago(0.5) },
+  { item: 'Soin coup d’éclat', staff: 'Camille', date: dayPlus(3), time: '16:30', duration: 45, price: 55, name: 'Manon Lefèvre', email: 'manon.l@exemple.fr', phone: '06 39 98 30 40', note: null, status: 'confirmed', createdAt: ago(0.5) },
   { item: 'Jambes complètes', staff: 'Inès', date: dayPlus(-2), time: '09:30', duration: 30, price: 32, name: 'Inaya Diallo', email: 'inaya.d@exemple.fr', phone: '06 39 98 51 61', note: null, status: 'done', createdAt: ago(90) },
   { item: 'Brow lift', staff: 'Inès', date: dayPlus(-1), time: '18:00', duration: 45, price: 55, name: 'Camille Dubois', email: 'cam.d@exemple.fr', phone: '06 39 98 91 01', note: null, status: 'cancelled', createdAt: ago(70) },
 ]

@@ -5,6 +5,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // couleurs du nuancier (page publique), posées par <Nuancier>
+        vernis: 'var(--v)',
+        survernis: 'var(--t)',
+        bain: 'var(--f)',
+        clair: 'var(--c)',
+        encre: 'var(--e)',
         cream: '#FBF8F3',
         sand: { DEFAULT: '#F3ECE2', 2: '#EAE0D3' },
         nude: '#E6D3C5',
@@ -16,7 +22,7 @@ const config: Config = {
         gold: '#C9A961',
       },
       fontFamily: {
-        display: ['var(--font-display)', 'Georgia', 'serif'],
+        display: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
       },
       borderRadius: { arch: '999px 999px 24px 24px' },
