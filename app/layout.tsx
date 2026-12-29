@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from 'next'
-import { Ysabeau } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Toaster } from 'react-hot-toast'
 import './globals.css'
 
-const ysabeau = Ysabeau({ subsets: ['latin'], variable: '--font-sans', display: 'swap' })
+// police dans le dépôt : la compilation ne dépend pas de Google Fonts
+const ysabeau = localFont({ src: './fonts/ysabeau.woff2', weight: '1 1000', variable: '--font-sans', display: 'swap' })
 
 export const metadata: Metadata = {
   title: 'L’Écrin — Institut de beauté à Paris 11e · Réservation en ligne',
