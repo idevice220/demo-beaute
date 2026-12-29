@@ -31,7 +31,7 @@ export function Entete({ site }: { site: Site }) {
         <button type="button" className="btn plein ordi" onClick={() => openBooking()}>Réserver</button>
         <button type="button" className="menu" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu((m) => !m)}>{menu ? 'Fermer' : 'Menu'}</button>
       </header>
-      <div className={`barre-mobile ${bas ? 'vue' : ''}`} inert={bas ? undefined : ('' as unknown as boolean)}>
+      <div className={`barre-mobile ${bas ? 'vue' : ''}`}>
         <BoutonTeinte haut />
         <button type="button" className="btn plein" onClick={() => openBooking()}>Réserver</button>
       </div>

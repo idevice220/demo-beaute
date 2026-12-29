@@ -282,8 +282,8 @@ body { background-color: #fbf8f7; color: #241c1e; font-family: var(--font-sans),
   .entete.ouvert { background: var(--c); }
   .entete.ouvert nav { display: grid; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: var(--c); padding: 8px var(--marge) 28px; font-size: 30px; letter-spacing: -.02em; font-weight: 500; box-shadow: 0 30px 40px -30px color-mix(in srgb, var(--e) 60%, transparent); }
   .entete.ouvert nav a { padding: 11px 0; }
-  .barre-mobile { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 33px; background: var(--c); box-shadow: 0 0 0 1px color-mix(in srgb, var(--e) 14%, transparent), 0 18px 40px -16px color-mix(in srgb, var(--e) 70%, transparent); translate: 0 calc(100% + 40px); transition: translate .35s cubic-bezier(.2, .9, .2, 1); }
-  .barre-mobile.vue { translate: 0 0; }
+  .barre-mobile { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 33px; background: var(--c); box-shadow: 0 0 0 1px color-mix(in srgb, var(--e) 14%, transparent), 0 18px 40px -16px color-mix(in srgb, var(--e) 70%, transparent); translate: 0 calc(100% + 40px); visibility: hidden; transition: translate .35s cubic-bezier(.2, .9, .2, 1), visibility .3s; }
+  .barre-mobile.vue { translate: 0 0; visibility: visible; }
   .barre-mobile .panneau { left: -16px; }
   .accueil { min-height: calc(100svh - 58px); padding: 64px 0 24px; }
   .main { position: relative; right: auto; top: auto; left: 48%; translate: -50% 0; width: min(132vw, 62svh); margin: 0 0 auto; flex: none; }

@@ -16,7 +16,7 @@ export default function LoginPage({ searchParams }: { searchParams: { expired?: 
           <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted hover:text-ink"><ArrowLeft size={16} /> Retour au site</Link>
           <p className="eyebrow mt-8 text-terra">Démonstration NEX-WEB</p>
           <h1 className="mt-4 font-display text-5xl font-light leading-[1.02] tracking-tight sm:text-6xl">
-            L’espace <em className="italic text-terra">propriétaire</em> de L’Écrin.
+            L’espace <span className="text-terra">propriétaire</span> de L’Écrin.
           </h1>
           <p className="mt-5 max-w-lg text-lg font-light leading-relaxed text-muted">C’est l’envers du site : l’institut y gère son agenda, sa carte de soins, ses prix, son équipe et ses cartes cadeaux, depuis un téléphone. Entrez, touchez à tout.</p>
           <ul className="mt-6 space-y-2.5 text-[15px] text-ink/80">
@@ -26,7 +26,7 @@ export default function LoginPage({ searchParams }: { searchParams: { expired?: 
           </ul>
         </div>
 
-        <div className="rounded-3xl border hairline bg-white p-7 shadow-lift sm:p-8" style={{ ['--a' as string]: '#C4715A', ['--a-hover' as string]: '#A65A46', ['--a-ink' as string]: '#FBF8F3' }}>
+        <div className="rounded-3xl border hairline bg-white p-7 shadow-lift sm:p-8" style={{ ['--a' as string]: '#D7263D', ['--a-hover' as string]: '#B01C31', ['--a-ink' as string]: '#FFFFFF' }}>
           <p className="eyebrow text-muted">Connexion</p>
           <h2 className="mt-1 font-display text-4xl">L’Écrin</h2>
           {searchParams?.expired && <p className="mt-4 rounded-xl bg-terra-tint px-4 py-3 text-sm text-ink">Votre copie de démonstration a expiré. Entrez de nouveau : une copie neuve sera créée.</p>}
