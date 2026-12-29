@@ -6,7 +6,8 @@ import { LoginForm } from '@/components/admin/LoginForm'
 
 export const dynamic = 'force-dynamic'
 
-export default function LoginPage({ searchParams }: { searchParams: { expired?: string } }) {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ expired?: string }> }) {
+  const { expired } = await searchParams
   return (
     <div className="relative min-h-screen overflow-hidden bg-cream px-4 py-10 text-ink">
       <div className="pointer-events-none absolute -left-32 top-0 h-[480px] w-[480px] rounded-full bg-terra-tint blur-3xl" aria-hidden />
@@ -29,7 +30,7 @@ export default function LoginPage({ searchParams }: { searchParams: { expired?: 
         <div className="rounded-3xl border hairline bg-white p-7 shadow-lift sm:p-8" style={{ ['--a' as string]: '#C4715A', ['--a-hover' as string]: '#A65A46', ['--a-ink' as string]: '#FBF8F3' }}>
           <p className="eyebrow text-muted">Connexion</p>
           <h2 className="mt-1 font-display text-4xl">L’Écrin</h2>
-          {searchParams?.expired && <p className="mt-4 rounded-xl bg-terra-tint px-4 py-3 text-sm text-ink">Votre copie de démonstration a expiré. Entrez de nouveau : une copie neuve sera créée.</p>}
+          {expired && <p className="mt-4 rounded-xl bg-terra-tint px-4 py-3 text-sm text-ink">Votre copie de démonstration a expiré. Entrez de nouveau : une copie neuve sera créée.</p>}
           <div className="mt-5">
             <Suspense>
               <LoginForm demoEmail={DEMO_EMAIL} demoPassword={DEMO_PASSWORD} />

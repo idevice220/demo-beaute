@@ -32,7 +32,7 @@ export async function verifyToken(token: string): Promise<Session | null> {
 
 /** Session courante (composants serveur et routes). */
 export async function getSession(): Promise<Session | null> {
-  const token = cookies().get(COOKIE_NAME)?.value
+  const token = (await cookies()).get(COOKIE_NAME)?.value
   if (!token) return null
   return verifyToken(token)
 }

@@ -11,4 +11,4 @@ npm install
 npm run dev
 ```
 
-Next.js 14 · Tailwind CSS 3 · aucune base de données : les formulaires simulent l'envoi.
+Next.js 15 · React 19 · Node 20 · Tailwind CSS 3 · aucune base de données : les formulaires simulent l'envoi.

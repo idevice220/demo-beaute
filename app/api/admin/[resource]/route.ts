@@ -9,19 +9,19 @@ export const dynamic = 'force-dynamic'
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const table = (model: string) => (prisma as any)[model]
 
-export async function GET(_: Request, { params }: { params: { resource: string } }) {
+export async function GET(_: Request, { params }: { params: Promise<{ resource: string }> }) {
   const s = await getSession()
   if (!s) return unauthorized()
-  const def = getResource(params.resource)
+  const def = getResource((await params).resource)
   if (!def) return NextResponse.json({ error: 'Collection inconnue' }, { status: 404 })
   const rows = await table(def.model).findMany({ where: { tenant: s.tenant }, orderBy: def.orderable ? { order: 'asc' } : { createdAt: 'desc' } })
   return NextResponse.json(rows)
 }
 
-export async function POST(req: Request, { params }: { params: { resource: string } }) {
+export async function POST(req: Request, { params }: { params: Promise<{ resource: string }> }) {
   const s = await getSession()
   if (!s) return unauthorized()
-  const def = getResource(params.resource)
+  const def = getResource((await params).resource)
   if (!def || !def.orderable) return NextResponse.json({ error: 'Collection inconnue' }, { status: 404 })
   const parsed = def.schema.safeParse(await req.json().catch(() => null))
   if (!parsed.success) return NextResponse.json({ error: parsed.error.errors[0]?.message ?? 'Données invalides' }, { status: 400 })

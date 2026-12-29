@@ -4,7 +4,8 @@ import { prisma } from '@/lib/prisma'
 import { getSession, unauthorized } from '@/lib/auth'
 
 export const dynamic = 'force-dynamic'
-const schema = z.array(z.object({ key: z.string().min(1).max(64), value: z.string().max(20000) })).max(100)
+// La taille est vérifiée avant le contenu : zod 3 crée une erreur par élément refusé, même au-delà de .max() (GHSA-mrhx-c7xc-m3w5).
+const schema = z.array(z.unknown()).max(100).pipe(z.array(z.object({ key: z.string().min(1).max(64), value: z.string().max(20000) })))
 
 // PUT [{ key, value }] — enregistre des réglages dans la copie du visiteur
 export async function PUT(req: Request) {

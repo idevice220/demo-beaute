@@ -6,10 +6,10 @@ import { getResource } from '@/lib/admin/resources'
 export const dynamic = 'force-dynamic'
 
 // POST { ids: number[] } — l'ordre du tableau devient l'ordre d'affichage (dans la copie du visiteur uniquement)
-export async function POST(req: Request, { params }: { params: { resource: string } }) {
+export async function POST(req: Request, { params }: { params: Promise<{ resource: string }> }) {
   const s = await getSession()
   if (!s) return unauthorized()
-  const def = getResource(params.resource)
+  const def = getResource((await params).resource)
   if (!def || !def.orderable) return NextResponse.json({ error: 'Collection inconnue' }, { status: 404 })
   const body = await req.json().catch(() => null)
   const ids: unknown = body?.ids

@@ -7,6 +7,8 @@ const bool = z.boolean().optional()
 const int = z.coerce.number().int()
 const num = z.coerce.number()
 const str = z.string().trim()
+// La taille est vérifiée avant le contenu : zod 3 crée une erreur par élément refusé, même au-delà de .max() (GHSA-mrhx-c7xc-m3w5).
+const lignes = z.array(z.unknown()).max(100).pipe(z.array(str))
 const opt = z.string().trim().optional().nullable().transform((v) => (v ? v : null))
 
 export const RESOURCES = {
@@ -20,7 +22,7 @@ export const RESOURCES = {
   },
   rituels: {
     model: 'rituel', orderable: true,
-    schema: z.object({ name: str.min(1), sub: str.min(1), min: int.positive(), price: num.min(0), was: z.coerce.number().optional().nullable().transform((v) => (v ? v : null)), items: z.array(str).optional(), image: str.min(1, 'Une photo est nécessaire'), visible: bool }),
+    schema: z.object({ name: str.min(1), sub: str.min(1), min: int.positive(), price: num.min(0), was: z.coerce.number().optional().nullable().transform((v) => (v ? v : null)), items: lignes.optional(), image: str.min(1, 'Une photo est nécessaire'), visible: bool }),
   },
   team: {
     model: 'teamMember', orderable: true,

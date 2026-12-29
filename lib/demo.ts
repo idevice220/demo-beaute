@@ -57,7 +57,7 @@ async function sweepTenants() {
 
 /** Identifiant de copie lu dans le cookie, validé en base. Sinon la version d'origine. */
 export async function readTenant(): Promise<string> {
-  const id = cookies().get(TENANT_COOKIE)?.value
+  const id = (await cookies()).get(TENANT_COOKIE)?.value
   if (!id || !ID_RE.test(id)) return BASE
   const t = await prisma.tenant.findUnique({ where: { id } })
   if (!t) return BASE
@@ -91,7 +91,7 @@ export async function createTenant(): Promise<string> {
 /** Copie du visiteur courant, créée si nécessaire ; le cookie est posé sur la réponse. */
 export async function getOrCreateTenant(res: NextResponse): Promise<string> {
   await ensureBase()
-  const current = cookies().get(TENANT_COOKIE)?.value
+  const current = (await cookies()).get(TENANT_COOKIE)?.value
   if (current && ID_RE.test(current)) {
     const t = await prisma.tenant.findUnique({ where: { id: current } })
     if (t) { await touch(t.id, t.lastSeen); return t.id }
