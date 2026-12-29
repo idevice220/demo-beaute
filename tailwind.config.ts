@@ -5,18 +5,24 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        cream: '#FBF8F3',
-        sand: { DEFAULT: '#F3ECE2', 2: '#EAE0D3' },
+        // couleurs du nuancier (page publique), posées par <Nuancier>
+        vernis: 'var(--v)',
+        survernis: 'var(--t)',
+        bain: 'var(--f)',
+        clair: 'var(--c)',
+        encre: 'var(--e)',
+        cream: '#FFF2F1',
+        sand: { DEFAULT: '#FBE7E6', 2: '#FBC9C7' },
         nude: '#E6D3C5',
-        terra: { DEFAULT: '#C4715A', deep: '#A65A46', tint: '#F6E3DB' },
+        terra: { DEFAULT: '#D7263D', deep: '#A81C30', tint: '#FBA9A8' },
         forest: { DEFAULT: '#2E3F36', deep: '#1F2B25' },
         sage: '#9AA88F',
-        ink: '#2B2522',
-        muted: '#7A6E68',
+        ink: '#1D1A1E',
+        muted: '#6A5A5E',
         gold: '#C9A961',
       },
       fontFamily: {
-        display: ['var(--font-display)', 'Georgia', 'serif'],
+        display: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
       },
       borderRadius: { arch: '999px 999px 24px 24px' },

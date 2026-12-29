@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { CalendarCheck, Gift, Mail, Star, Clock, ArrowRight, Scissors, Users, Sparkle, Smartphone, Euro } from 'lucide-react'
+import { CalendarCheck, Gift, Mail, Clock, ArrowRight, Scissors, Users, Sparkle, Smartphone, Euro } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
 import { getSettings, toSite } from '@/lib/settings'
 import { requireSession } from '@/lib/auth'
@@ -112,7 +112,7 @@ export default async function DashboardPage() {
           <div className="rounded-2xl bg-[var(--dark)] p-5 text-white shadow-sm">
             <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[var(--a)]"><Smartphone size={14} /> Pensé pour le téléphone</p>
             <p className="mt-2 text-[15px] leading-relaxed text-white/85">Un rendez-vous annulé entre deux clientes, un prix ajusté le soir : tout se fait depuis le téléphone, sans appeler personne.</p>
-            <p className="mt-3 text-sm text-white/60">{soins} soins réservables · {reviews} avis en ligne · <Star size={12} className="inline text-[var(--a)]" /> {site.rating.toLocaleString('fr-FR')} ({site.reviewsCount} avis)</p>
+            <p className="mt-3 text-sm text-white/60">{soins} soins réservables · {reviews} avis en ligne · {site.teintes.length} teintes au nuancier</p>
             <Link href="/admin/newsletter" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[var(--a)] px-4 py-2 text-sm font-semibold text-[var(--a-ink)]"><Mail size={15} /> Voir les abonnés</Link>
           </div>
         </div>

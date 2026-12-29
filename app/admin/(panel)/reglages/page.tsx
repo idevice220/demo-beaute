@@ -23,31 +23,20 @@ const GROUPS: SettingsGroup[] = [
     ],
   },
   {
-    title: 'Chiffres affichés',
+    title: 'Page d’accueil & nuancier',
+    description: 'La grande phrase et les teintes de vernis que les clientes essaient sur la main. Tout le site prend la couleur choisie.',
     fields: [
-      { key: 'rating', label: 'Note Google', type: 'text', half: true, placeholder: '4.9' },
-      { key: 'reviews_count', label: 'Nombre d’avis', type: 'number', half: true },
-    ],
-  },
-  {
-    title: 'Page d’accueil',
-    description: 'Le grand titre, la photo dans l’arche et le petit encart en bas à droite.',
-    fields: [
-      { key: 'hero_title', label: 'Titre', type: 'text', half: true, placeholder: 'Prenez soin de vous,' },
-      { key: 'hero_accent', label: 'Fin du titre (en italique couleur)', type: 'text', half: true, placeholder: 'vraiment.' },
+      { key: 'hero_title', label: 'Début de la phrase', type: 'text', half: true, placeholder: 'Repartez en' },
+      { key: 'hero_accent', label: 'Fin de la phrase', type: 'text', half: true, placeholder: '{teinte}.', help: '{teinte} est remplacé par le nom du vernis choisi.' },
       { key: 'hero_text', label: 'Texte d’accroche', type: 'textarea', rows: 3 },
-      { key: 'hero_card_title', label: 'Encart : titre', type: 'text', half: true, placeholder: 'Cabine duo' },
-      { key: 'hero_card_text', label: 'Encart : sous-titre', type: 'text', half: true, placeholder: 'et tisanerie pour prolonger' },
-      { key: 'hero_badge', label: 'Texte du badge tournant', type: 'text', help: 'En majuscules, terminé par « · » pour boucler joliment.' },
-      { key: 'hero_image', label: 'Photo de l’arche', type: 'image' },
-      { key: 'marquee', label: 'Bandeau défilant (une ligne par mot)', type: 'lines', rows: 4 },
+      { key: 'teintes', label: 'Teintes (une par ligne : nom | couleur)', type: 'lines', rows: 16, placeholder: 'Grenadine | #D7263D', help: 'La première est celle de l’ouverture du site.' },
     ],
   },
   {
-    title: 'Offre du moment & fidélité',
+    title: 'Rituels & fidélité',
     fields: [
-      { key: 'offer_on', label: 'Afficher l’offre du moment (avec compte à rebours jusqu’à la fin du mois)', type: 'toggle' },
-      { key: 'offer_text', label: 'Texte de l’offre', type: 'text', placeholder: 'Offre du moment · −20 % sur les rituels' },
+      { key: 'offer_on', label: 'Afficher la phrase au-dessus des rituels', type: 'toggle' },
+      { key: 'offer_text', label: 'Phrase', type: 'text', placeholder: 'Jusqu’à 20 % de moins que les soins pris un par un' },
       { key: 'fidelity_on', label: 'Afficher la section fidélité', type: 'toggle' },
       { key: 'fidelity_title', label: 'Titre fidélité', type: 'text' },
       { key: 'fidelity_text', label: 'Texte fidélité', type: 'textarea', rows: 3 },
@@ -70,7 +59,7 @@ export default async function ReglagesPage() {
   const settings = await getSettings(tenant)
   return (
     <div>
-      <PageHeader title="Réglages & textes" description="Coordonnées, titres, offre du moment : tout ce qui n’est pas une liste se modifie ici." />
+      <PageHeader title="Réglages & textes" description="Coordonnées, titres, teintes : tout ce qui n’est pas une liste se modifie ici." />
       <SettingsForm groups={GROUPS} initial={settings} />
     </div>
   )
